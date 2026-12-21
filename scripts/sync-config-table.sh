@@ -158,9 +158,12 @@ fi
 
 # Normalize both sides through Prettier (when available) before comparing — so
 # the script doesn't fight Prettier's column-aligned tables and report spurious
-# updates on every commit.
+# updates on every commit. Prettier reads stdin under CLAUDE.md's path, so it
+# never looks for a config in the shared temp directory.
 if [[ -x "$ROOT/node_modules/.bin/prettier" ]]; then
-  "$ROOT/node_modules/.bin/prettier" --write --log-level=warn "$tmpfile" --parser markdown >/dev/null 2>&1 || true
+  if formatted="$("$ROOT/node_modules/.bin/prettier" --parser markdown --stdin-filepath "$CLAUDE_MD" < "$tmpfile" 2>/dev/null)"; then
+    printf '%s\n' "$formatted" > "$tmpfile"
+  fi
 fi
 
 if diff -q "$CLAUDE_MD" "$tmpfile" > /dev/null 2>&1; then
