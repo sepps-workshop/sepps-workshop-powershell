@@ -6,18 +6,18 @@ PowerShell port of the [Sepp’s Workshop design system](https://github.com/sepp
 
 | File                                       | Purpose                                                                                              |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `build.mjs`                                | Reads foundation tokens, emits the script, the module and its manifest, and copies the README images |
+| `.claudeignore`                            | Paths Claude Code should skip when indexing (`node_modules/`, generated output)                      |
 | `.claude/learnings.md`                     | One-line corrections from past sessions; appended to, never rewritten                                |
 | `.claude/settings.json`                    | Permissions, secret-file guard, PostToolUse Prettier hook, env defaults                              |
 | `.claude/skills/release/SKILL.md`          | `/release` skill: version bump → manifest rebuild → CHANGELOG → tag → push → GitHub release          |
 | `.claude/skills/sepps-workshop/SKILL.md`   | Port-side skill: how to read foundation tokens; copied from the foundation's `handoff/`              |
-| `.claudeignore`                            | Paths Claude Code should skip when indexing (`node_modules/`, generated output)                      |
 | `.githooks/pre-commit`                     | Runs sync-config-table.sh and gitleaks on every commit                                               |
 | `.github/workflows/claude-code-review.yml` | Auto-reviews PRs with Claude on open/synchronize                                                     |
 | `.github/workflows/claude.yml`             | Responds to `@claude` mentions in issues, PRs, and review comments                                   |
 | `.gitignore`                               | Git ignore patterns                                                                                  |
-| `.prettierignore`                          | Paths Prettier must skip: generated `themes/`, `SeppsWorkshopPowerShell/` and `images/`              |
-| `build.mjs`                                | Reads foundation tokens, emits the script, the module and its manifest, and copies the README images |
 | `package.json`                             | npm scripts (`build`, `test`, `format`) and the design-system devDependency                          |
+| `.prettierignore`                          | Paths Prettier must skip: generated `themes/`, `SeppsWorkshopPowerShell/` and `images/`              |
 | `scripts/sync-config-table.sh`             | Keeps this table in sync with the filesystem (called by pre-commit)                                  |
 
 ## Commands
